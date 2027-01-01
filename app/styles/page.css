@@ -37,7 +37,6 @@
 /* Shared uppercase label idiom — eyebrow/subtext/row-labels/etc. compose this, then add their own size/spacing/color */
 .label,
 .eyebrow,
-.subtext,
 .bowl-row-name,
 .prep-category-label,
 .writing-sidebar-label,
@@ -98,26 +97,7 @@
   opacity: 0.85;
 }
 
-.subtext {
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--color-text-muted);
-  margin-bottom: 3rem;
-}
-
-/* Coming soon chips — single implicit grid column auto-sizes to the widest
-   chip's content, and unstretched items default to filling that column width,
-   so every chip matches the widest one without a hardcoded width */
-.chips {
-  display: grid;
-  grid-template-columns: max-content;
-  justify-content: center;
-  justify-items: stretch;
-  gap: 0.75rem;
-  margin-bottom: 3.5rem;
-}
-
+/* Pill chips, used inside the apps */
 .chip {
   font-family: var(--font-inter), sans-serif;
   font-size: 0.8rem;
@@ -140,6 +120,176 @@
 .chip--active {
   background: var(--color-bg-chip-hover);
   border-color: var(--color-border-chip-hover);
+}
+
+/* ─── Landing page cards ───────────────────────────────────────────────────── */
+
+/* The card list is taller than the screen, so the landing page scrolls.
+   Top padding keeps the heading clear of the fixed top bar. */
+.page--home {
+  height: auto;
+  min-height: 100dvh;
+  padding-top: 2.5rem;
+}
+
+.page--home .content {
+  width: 100%;
+}
+
+.page--home .divider {
+  margin-block: var(--space-4);
+}
+
+.page--home .tagline {
+  margin-bottom: var(--space-6);
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--space-4);
+  width: 100%;
+  list-style: none;
+  margin-bottom: 3.5rem;
+}
+
+.home-card {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+  box-shadow: var(--elevation-1);
+  text-align: left;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.home-card:hover {
+  box-shadow: var(--elevation-3);
+  transform: translateY(-2px);
+}
+
+.home-card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: var(--color-surface-container-high);
+  font-size: 2.5rem;
+}
+
+.home-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-4);
+}
+
+.home-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-heading);
+}
+
+.home-card-description {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.home-card-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.home-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+}
+
+.home-card-link:focus-visible {
+  outline: none;
+}
+
+.home-card-link:focus-visible::after {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+.home-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 44px;
+  margin-top: auto;
+}
+
+.home-card-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Sits above the stretched card link so it can be tapped on its own */
+.home-card-demo {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+/* Compact cards on narrow screens (below the width that fits two columns):
+   a small image beside the text */
+@media (max-width: 639px) {
+  .page--home .content {
+    padding-inline: var(--space-4);
+  }
+
+  .home-cards {
+    gap: var(--space-3);
+  }
+
+  .home-card {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
+  .home-card-image {
+    flex-shrink: 0;
+    width: 72px;
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    font-size: 1.75rem;
+  }
+
+  .home-card-body {
+    min-width: 0;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-card {
+    transition: none;
+  }
+
+  .home-card:hover {
+    transform: none;
+  }
 }
 
 /* Signature */
