@@ -447,7 +447,6 @@ button:focus-visible {
 .prep-note,
 .prep-storage-item,
 .writing-project-card,
-.writing-section-row,
 .writing-new-form {
   background: var(--color-bg-card);
   border: none;
@@ -1786,21 +1785,7 @@ button:focus-visible {
   font-weight: 300;
 }
 
-/* ---- Section list ---- */
-.writing-section-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.writing-section-row {
-  border-radius: var(--radius-md);
-  padding: 0.9rem 1.1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
+/* ---- Section rows ---- */
 .writing-drag-handle {
   color: var(--plum-light);
   cursor: grab;
@@ -1812,24 +1797,6 @@ button:focus-visible {
 }
 
 .writing-drag-handle:active { cursor: grabbing; }
-
-.writing-section-link {
-  flex: 1;
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  text-decoration: none;
-}
-
-.writing-section-label {
-  font-family: var(--font-josefin), sans-serif;
-  font-size: 0.6rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--amber);
-  font-weight: 300;
-  flex-shrink: 0;
-}
 
 .writing-delete-inline {
   display: flex;
@@ -2370,13 +2337,11 @@ button:focus-visible {
 /* ---- Mobile bottom tab bar ---- */
 /* Writing cards use a lighter base than the site-wide card variable */
 .writing-project-card,
-.writing-section-row,
 .writing-new-form {
   background: color-mix(in srgb, var(--plum-deep) 28%, transparent);
 }
 
 [data-theme="light"] .writing-project-card,
-[data-theme="light"] .writing-section-row,
 [data-theme="light"] .writing-new-form {
   background: rgba(255, 255, 255, 0.88);
   border-color: color-mix(in srgb, var(--plum-mid) 18%, transparent);

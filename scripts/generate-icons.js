@@ -2,8 +2,8 @@ const sharp = require('sharp');
 const path = require('path');
 const fs = require('fs');
 
-const SVG_PATH = path.join(__dirname, 'public', 'ccc-logo.svg');
-const OUT_DIR  = path.join(__dirname, 'public', 'icons');
+const SVG_PATH = path.join(__dirname, '..', 'public', 'ccc-logo.svg');
+const OUT_DIR  = path.join(__dirname, '..', 'public', 'icons');
 
 if (!fs.existsSync(OUT_DIR)) fs.mkdirSync(OUT_DIR, { recursive: true });
 
