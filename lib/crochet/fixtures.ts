@@ -75,4 +75,39 @@ export const BASKETWEAVE: Pattern = {
   }),
 };
 
-export const FIXTURES: Pattern[] = [SC_BASIC, HDC_BLO, CAMEL, POST_RIB, BASKETWEAVE];
+export const WAFFLE: Pattern = {
+  id: 'waffle',
+  name: 'Waffle stitch',
+  description: 'Post stitches over a dc ground make raised squares. Rows 2 and 3 repeat.',
+  foundation: { kind: 'chain', count: 15 },
+  multiple: { of: 3, plus: 0 },
+  rows: flatRows(9, (n) => {
+    if (n === 1) return { turningChain: ch2, ops: [across(st('dc'))] };
+    const first = st('dc');
+    const ops: Op[] = n % 2 === 0
+      ? [first, { kind: 'repeat', times: 'across', body: [st('dc', 'fp'), st('dc', 'both', 2)], remainder: [st('dc', 'fp'), st('dc')] }]
+      : [first, { kind: 'repeat', times: 'across', body: [st('dc'), st('dc', 'fp', 2)], remainder: [st('dc', 'both', 2)] }];
+    return { turningChain: ch2, ops };
+  }),
+};
+
+export const GRIDDLE: Pattern = {
+  id: 'griddle',
+  name: 'Griddle stitch',
+  description: 'sc and dc alternate. Over an even count, each dc lands on an sc and each sc on a dc.',
+  foundation: { kind: 'chain', count: 12 },
+  multiple: { of: 2, plus: 0 },
+  rows: flatRows(8, () => ({ turningChain: ch1, ops: [across(st('sc'), st('dc'))] })),
+};
+
+export const HERRINGBONE: Pattern = {
+  id: 'herringbone',
+  name: 'Herringbone hdc',
+  description: 'Slanted hdc. Turning flips the lean on every row, which makes the chevrons.',
+  foundation: { kind: 'chain', count: 12 },
+  rows: flatRows(8, () => ({ turningChain: ch2, ops: [across(st('hhdc'))] })),
+};
+
+export const FIXTURES: Pattern[] = [
+  SC_BASIC, HDC_BLO, CAMEL, POST_RIB, BASKETWEAVE, WAFFLE, GRIDDLE, HERRINGBONE,
+];

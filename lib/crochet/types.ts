@@ -40,6 +40,8 @@ export interface StitchDef {
   glyph: GlyphId;
   /** hdc-style horizontal bar behind the top loops, on the face away from the worker. */
   hasBackBar?: boolean;
+  /** Herringbone-style lean: to the left as its worker sees it. */
+  slanted?: boolean;
 }
 
 // ---------- Authoring model ----------

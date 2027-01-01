@@ -36,7 +36,13 @@ export default function StitchGlyph({ glyph, w, h, features, chainCount = 1 }: P
       );
     }
     default:
-      return <TallStitch glyph={glyph} w={w} h={h} features={features} />;
+      if (!features.slant) return <TallStitch glyph={glyph} w={w} h={h} features={features} />;
+      // Skewing about the base: a positive angle carries the top to the left.
+      return (
+        <g transform={`skewX(${features.slant === 'left' ? 16 : -16})`}>
+          <TallStitch glyph={glyph} w={w} h={h} features={features} />
+        </g>
+      );
   }
 }
 

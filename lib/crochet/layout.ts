@@ -60,6 +60,14 @@ export function layout(fabric: Fabric): Layout {
       stitches[n.id] = { id: n.id, row: ri, u, vBase, vTop: vBase + h, width: widths[i], legs, lean };
     });
 
+    // A post starts lower than its neighbors but is drawn up to meet them, so a
+    // mixed row stays level. A row made only of posts stays shorter.
+    const isPost = (n: StitchNode) => n.insertion === 'fp' || n.insertion === 'bp';
+    const plainTops = based.filter((n) => !isPost(n) && n.def !== 'tch').map((n) => stitches[n.id].vTop);
+    if (plainTops.length > 0) {
+      for (const n of based.filter(isPost)) stitches[n.id].vTop = mean(plainTops);
+    }
+
     // Non-counting turning chains sit just past the row's starting edge.
     for (const n of unbased) {
       const first = based[0] ? stitches[based[0].id] : undefined;

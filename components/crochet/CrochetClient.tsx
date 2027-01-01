@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { compile } from '@/lib/crochet/compile';
 import { FIXTURES } from '@/lib/crochet/fixtures';
 import { layout } from '@/lib/crochet/layout';
@@ -28,6 +29,7 @@ export default function CrochetClient() {
       <p className="crochet-desc">
         Stack rows of stitches and see roughly how the fabric will look before picking up a hook.
       </p>
+      <Link href="/crochet/gallery" className="btn btn--link">Glyph gallery</Link>
 
       <div className="crochet-chips" role="radiogroup" aria-label="Swatch">
         {FIXTURES.map((p) => (

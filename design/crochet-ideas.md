@@ -116,6 +116,7 @@ Turning chains: sc 1, hdc 2, dc 3, tr 4. Counts as a stitch or not is a per-patt
 
 - [ ] **Ridged headband.** hdc BLO, 8 to 10 rows per inch of width. In the app today ✅ (`hdc-blo` swatch).
 - [ ] **Camel headband.** hdc third loop, stretchier than BLO. ✅ (`camel` swatch)
+- [ ] **Waffle, griddle or herringbone band.** ✅ (`waffle`, `griddle`, `herringbone` swatches)
 - [ ] **Basketweave band.** Blocks of FPdc/BPdc, swapping every 3 rows. ✅ (`basketweave` swatch)
 - [ ] **Cable-center band.** Basketweave or ribbing as ground with a 2x2 cable panel in the middle. ⏳ v0.6
 

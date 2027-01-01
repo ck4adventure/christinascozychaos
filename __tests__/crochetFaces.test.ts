@@ -73,3 +73,18 @@ describe('post columns stay consistent across turned rows', () => {
     expect(flips).toHaveLength(32);
   });
 });
+
+describe('herringbone slant', () => {
+  it('leans left facing its worker and right from behind', () => {
+    expect(resolveFeatures('hhdc', 'both', 'RS', 'RS').slant).toBe('left');
+    expect(resolveFeatures('hhdc', 'both', 'RS', 'WS').slant).toBe('right');
+  });
+
+  it('flips on turned rows, which makes the chevrons', () => {
+    expect(resolveFeatures('hhdc', 'both', 'WS', 'RS').slant).toBe('right');
+  });
+
+  it('leaves other stitches upright', () => {
+    expect(resolveFeatures('hdc', 'both', 'RS', 'RS').slant).toBeUndefined();
+  });
+});

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { compile, consumption, rowStitchCount } from '@/lib/crochet/compile';
-import { BASKETWEAVE, FIXTURES, SC_BASIC } from '@/lib/crochet/fixtures';
+import { BASKETWEAVE, FIXTURES, GRIDDLE, SC_BASIC, WAFFLE } from '@/lib/crochet/fixtures';
 import type { Op, Pattern, RowSpec } from '@/lib/crochet/types';
 
 const row = (ops: Op[], extra: Partial<RowSpec> = {}): RowSpec => ({ face: 'RS', closure: 'turn', ops, ...extra });
@@ -130,5 +130,27 @@ describe('compile: warnings', () => {
   it('warns about unknown stitches', () => {
     const { warnings } = compile(pattern(2, [row([{ kind: 'st', def: 'zz', count: 2 }, { kind: 'st', def: 'sc', count: 2 }])]));
     expect(warnings[0].kind).toBe('unknown-stitch');
+  });
+});
+
+describe('compile: waffle and griddle placement', () => {
+  /** Insertion or stitch of each non-turning-chain stitch, left to right as worked. */
+  const worked = (p: Pattern, r: number) => {
+    const { fabric } = compile(p);
+    return fabric.rows[r].stitchIds.map((id) => fabric.stitches[id]).filter((n) => n.def !== 'tch');
+  };
+
+  it('works the two waffle repeat rows as written', () => {
+    const marks = (r: number) => worked(WAFFLE, r).map((n) => (n.insertion === 'fp' ? 'F' : 'd')).join('');
+    expect(marks(2)).toBe('dFddFddFddFddFd');
+    expect(marks(3)).toBe('ddFFdFFdFFdFFdd');
+  });
+
+  it('puts every griddle dc on an sc and every sc on a dc', () => {
+    const { fabric } = compile(GRIDDLE);
+    for (const n of worked(GRIDDLE, 2)) {
+      const below = fabric.stitches[fabric.tops[n.bases[0]].stitchId];
+      expect(below.def).toBe(n.def === 'sc' ? 'dc' : 'sc');
+    }
   });
 });

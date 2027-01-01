@@ -25,6 +25,11 @@ export const STITCH_DEFS: Record<string, StitchDef> = {
     id: 'hdc', abbrev: 'hdc', name: 'half double crochet', family: 'basic',
     height: 1.5, width: 1, legs: 1, tops: 1, allowed: ALL_INSERTIONS, glyph: 'hdc', hasBackBar: true,
   },
+  hhdc: {
+    // A different way of finishing hdc, not a different insertion, so it's its own def.
+    id: 'hhdc', abbrev: 'hhdc', name: 'herringbone half double crochet', family: 'texture',
+    height: 1.5, width: 1, legs: 1, tops: 1, allowed: ['both', 'flo', 'blo'], glyph: 'hdc', slanted: true,
+  },
   dc: {
     id: 'dc', abbrev: 'dc', name: 'double crochet', family: 'basic',
     height: 2, width: 1, legs: 1, tops: 1, allowed: ALL_INSERTIONS, glyph: 'dc',

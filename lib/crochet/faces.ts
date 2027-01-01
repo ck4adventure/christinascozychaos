@@ -11,6 +11,7 @@ import type { Face, Insertion, StitchNode } from './types';
 //   flo    unworked back loop stays as a ridge on the opposite face
 //   third  hook goes under the hdc back bar (which faces you after turning);
 //          the base's top loops are left on the opposite face as a knit-like V
+//   hhdc   leans left on the worker's face, so right when seen from the other side
 //   hdc    every hdc has its own back bar on the face away from its worker
 //
 // ⚠️ Verify each rule against a real swatch and adjust; faces.test.ts pins them.
@@ -25,6 +26,8 @@ export interface StitchFeatures {
   knitV: boolean;
   /** This stitch's own hdc back bar is visible. */
   backBar: boolean;
+  /** Which way a slanted stitch leans, as the viewer sees it. */
+  slant?: 'left' | 'right';
 }
 
 export function opposite(face: Face): Face {
@@ -68,6 +71,9 @@ export function resolveFeatures(
 
   if (getDef(def)?.hasBackBar && insertion !== 'fp' && insertion !== 'bp') {
     f.backBar = onViewer('opposite', rowFace, viewerFace);
+  }
+  if (getDef(def)?.slanted) {
+    f.slant = onViewer('worker', rowFace, viewerFace) ? 'left' : 'right';
   }
   return f;
 }

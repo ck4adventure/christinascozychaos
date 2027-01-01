@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { compile } from '@/lib/crochet/compile';
-import { FIXTURES, SC_BASIC } from '@/lib/crochet/fixtures';
+import { FIXTURES, SC_BASIC, WAFFLE } from '@/lib/crochet/fixtures';
 import { isotonic, layout, spaceOut } from '@/lib/crochet/layout';
 import type { Pattern } from '@/lib/crochet/types';
 
@@ -34,6 +34,17 @@ describe('layout', () => {
         expect(gap).toBeGreaterThanOrEqual((laid[i].width + laid[i - 1].width) / 2 - 1e-9);
       }
       for (const s of laid) expect(s.vTop).toBeGreaterThan(s.vBase);
+    }
+  });
+
+  it('keeps waffle rows level where posts sit beside plain stitches', () => {
+    const { fabric } = compile(WAFFLE);
+    const l = layout(fabric);
+    for (const row of fabric.rows.slice(1)) {
+      const tops = row.stitchIds
+        .filter((id) => fabric.stitches[id].def !== 'tch')
+        .map((id) => l.stitches[id].vTop);
+      expect(Math.max(...tops) - Math.min(...tops)).toBeCloseTo(0);
     }
   });
 

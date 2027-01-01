@@ -1,6 +1,6 @@
 # Crochet stitch preview (working title; lives at `/crochet`)
 
-> **Status (2026-11-28):** v0.1 done, v0.2 partly done. See the roadmap checkboxes.
+> **Status (2026-12-31):** v0.1 done, v0.2 mostly done (alpine fixture, per-row color control and the real-swatch comparison remain). See the roadmap checkboxes.
 > Code: `lib/crochet/` (pure logic), `components/crochet/` (SVG + UI), `app/crochet/page.tsx`,
 > tests in `__tests__/crochet*.test.ts`, styles at the end of `app/globals.css` (`.crochet-*`, `.cg-*`).
 
@@ -263,7 +263,7 @@ The cursor abstraction is the piece that makes rounds easy later. For `join`/`sp
 
 ## Faces: right side vs wrong side
 
-This is where most texture comes from, and it's the subtle part, so it gets its own module (`core/faces.ts`).
+This is where most texture comes from, and it's the subtle part, so it gets its own module (`lib/crochet/faces.ts`).
 
 The worker always uses insertion terms **relative to the side they're looking at**. The preview shows a fixed viewer face. So each stitch's physical features have to be translated into the viewer's frame.
 
@@ -314,6 +314,7 @@ interface LaidStitch {
    - `uIdeal` = mean of its bases' `u`.
    - `vBase` = mean of its bases' `vTop`. Rows can have **uneven tops** (an sc next to a dc). Storing heights per stitch rather than per row means ripples and waves come out naturally.
    - `vTop = vBase + def.height`.
+   - Posts beside plain stitches are stretched up to the row's level, so mixed rows (waffle) don't drift. Rows made only of posts stay shorter.
 3. **Spread siblings.** Stitches sharing a base (shells, increases) are spaced evenly around `uIdeal` by their widths.
 4. **Resolve overlaps.** A 1-D pass in spatial order: push stitches apart to keep minimum spacing `(wA + wB) / 2`, then shift the cluster back so its mean stays near the ideal. (Basically isotonic regression. A simple two-pass sweep is fine at first.)
    - In v0.6, crossing stitches (cables) are excluded from overlap resolution with each other. They're *supposed* to overlap.
@@ -376,7 +377,7 @@ Style: **clean outlines with a hint of depth.** Not chart symbols, not photoreal
 | clusters/decreases (v0.4) | Multiple legs converging into one V head. |
 | cable cross (v0.6) | The over-stitch is drawn last with a shadow on the under-stitch where they cross. |
 
-Glyphs live in `src/render/glyphs/` with one file per glyph and a **glyph gallery** dev page that shows every glyph × insertion × face. That page is the main tool for tuning the look, and it's a nice portfolio screenshot.
+Glyphs live in `components/crochet/StitchGlyph.tsx`, and the **glyph gallery** at `/crochet/gallery` shows every stitch × insertion × side. That page is the main tool for tuning the look, and it's a nice portfolio screenshot.
 
 ### Views
 
@@ -405,36 +406,27 @@ Real yarn stretches and compresses in ways this can't capture exactly. The point
 ## Project structure
 
 ```
-src/
-  core/                     # pure TS, no DOM
-    defs/stitches.ts        # StitchDef table
-    types.ts
-    compile.ts              # Pattern → Fabric
-    cursor.ts               # top cursor (turn / join / spiral)
-    faces.ts                # worker frame → viewer frame features
-    layout.ts               # Fabric → Layout (u, v)
-    projection.ts           # Flat (+ Radial later)
-    validate.ts
-    written.ts              # Pattern → written instructions
-    __tests__/
-  render/
-    SwatchSvg.tsx           # Layout + projection → <svg>
-    glyphs/                 # one file per glyph
-    color.ts                # yarn color → light/dark (OKLCH)
-  ui/
-    App.tsx
-    RowEditor/              # palette, row list, repeat builder
-    Preview/                # swatch, RS/WS toggle, zoom, debug view
-    Library/                # saved motifs
-    dev/GlyphGallery.tsx
-  fixtures/                 # canonical patterns used by tests + gallery
-    blo-hdc.ts
-    camel.ts
-    waffle.ts
-    basketweave.ts
-    alpine.ts
-    ...
+lib/crochet/                 pure TS, no DOM
+  types.ts
+  stitches.ts                StitchDef table, labels
+  compile.ts                 Pattern → Fabric, including the top cursor
+  faces.ts                   worker frame → viewer frame features
+  layout.ts                  Fabric → Layout (u, v)
+  projection.ts              Flat (+ Radial later)
+  written.ts                 Pattern → written instructions
+  fixtures.ts                swatches used by the tests and the page
+components/crochet/
+  CrochetClient.tsx          swatch picker, controls, written pattern
+  SwatchSvg.tsx              Layout + projection → <svg>
+  StitchGlyph.tsx            one glyph per stitch kind
+  GlyphGallery.tsx           every stitch × insertion × side
+app/crochet/page.tsx         route
+app/crochet/gallery/page.tsx
+__tests__/crochet*.test.ts
+app/globals.css              .crochet-* and .cg-* styles
 ```
+
+Not built yet: `validate.ts`, the row editor and the motif library.
 
 ---
 
@@ -455,25 +447,25 @@ Each version is usable on its own. Ordering follows priorities: **textured → c
 
 ### v0.1 — Swatch on screen
 *Goal: see a basic swatch rendered from data.*
-- [ ] Vite + React + TS + Vitest scaffold
-- [ ] Core types; defs for `ch, sl, sc, hdc, dc, tr`
-- [ ] `compile` for chain foundation, `next`, `same`, `skip`, `repeat across`, turning chains
-- [ ] Flat `layout` + `FlatProjection`
-- [ ] Basic glyphs (outline only), single color
-- [ ] Graph debug view
-- [ ] Patterns defined as TS fixtures (no editor yet)
+- [x] Page at `/crochet` in the Next.js site, Vitest tests
+- [x] Core types; defs for `ch, sl, sc, hdc, dc, tr`
+- [x] `compile` for chain foundation, `next`, `same`, `skip`, `repeat across`, turning chains
+- [x] Flat `layout` + `FlatProjection`
+- [x] Basic glyphs (outline only), single color
+- [x] Graph debug view
+- [x] Patterns defined as TS fixtures (no editor yet)
 - **Done when:** rows of sc / hdc / dc render with correct counts and heights.
 
 ### v0.2 — Texture ⭐ (first real milestone)
 *Goal: preview the headband textures accurately.*
-- [ ] Insertions: `blo`, `flo`, `third`, `fp`, `bp`
-- [ ] `faces.ts` with RS/WS normalization + tests
-- [ ] Post-stitch geometry (base at mid-body, overlapping row below)
-- [ ] Depth styling: highlight/shadow, z-order
-- [ ] RS/WS viewer toggle
-- [ ] Per-row color
-- [ ] Glyph gallery dev page
-- [ ] Fixtures: BLO hdc, camel stitch, waffle, basketweave, alpine, griddle, herringbone hdc*
+- [x] Insertions: `blo`, `flo`, `third`, `fp`, `bp`
+- [x] `faces.ts` with RS/WS normalization + tests
+- [x] Post-stitch geometry (base at mid-body, overlapping row below)
+- [x] Depth styling: highlight/shadow, z-order
+- [x] RS/WS viewer toggle
+- [ ] Per-row color (rows can carry a color and it renders; no control or swatch uses it yet)
+- [x] Glyph gallery dev page
+- [ ] Fixtures: BLO hdc, camel stitch, waffle, basketweave, griddle and herringbone hdc* are in. Alpine is left: it needs stitches worked two rows down.
 - **Done when:** each fixture reads recognizably like a photo of the real swatch.
 
 \* Herringbone hdc is a variation in how the stitch is made, not in where it's inserted. Model it as its own `StitchDef` with a slanted glyph.
