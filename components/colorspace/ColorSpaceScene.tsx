@@ -4,9 +4,9 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { buildGrid } from '@/lib/colorspace/grid';
+import { buildColorGrid } from '@/lib/colorspace/colorGrid';
 
-// ---- v0.1 settings: fixed low-res grid ----
+// ---- Settings: fixed low-res grid ----
 const GRID_SIZE = 10; // 10 x 10 x 10 = 1,000 dots
 const SPACING = 1;
 const DOT_RADIUS = 0.18;
@@ -47,17 +47,26 @@ export default function ColorSpaceScene() {
     controls.dampingFactor = 0.08;
 
     // One InstancedMesh = one draw call for every dot.
-    const points = buildGrid(GRID_SIZE, SPACING);
+    // Only the points a screen can actually show (the sRGB gamut) come back.
+    const points = buildColorGrid(GRID_SIZE, SPACING);
     const geometry = new THREE.IcosahedronGeometry(DOT_RADIUS, 1);
-    const material = new THREE.MeshBasicMaterial({ color: 0xf2f2f2 });
+    // Unlit on purpose: shading would change the color at each coordinate.
+    // The material stays white so each dot's own color passes through as is.
+    const material = new THREE.MeshBasicMaterial();
     const dots = new THREE.InstancedMesh(geometry, material, points.length);
 
     const matrix = new THREE.Matrix4();
+    const color = new THREE.Color();
     points.forEach((p, i) => {
       matrix.setPosition(p.x, p.y, p.z);
       dots.setMatrixAt(i, matrix);
+      // SRGBColorSpace tells three these are display values, so its linear ->
+      // sRGB output step hands the exact same color back on screen.
+      color.setRGB(p.srgb.r, p.srgb.g, p.srgb.b, THREE.SRGBColorSpace);
+      dots.setColorAt(i, color);
     });
     dots.instanceMatrix.needsUpdate = true;
+    if (dots.instanceColor) dots.instanceColor.needsUpdate = true;
     scene.add(dots);
 
     const resize = () => {

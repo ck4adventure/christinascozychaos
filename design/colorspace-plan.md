@@ -32,7 +32,9 @@ app/colorspace/page.tsx                    route, metadata
 components/colorspace/ColorSpaceClient.tsx next/dynamic wrapper (ssr: false), same pattern as chord-machine
 components/colorspace/ColorSpaceScene.tsx  three.js scene, camera, controls, render loop
 lib/colorspace/grid.ts                     pure grid math (testable without a DOM)
-__tests__/colorspaceGrid.test.ts           Vitest tests for the grid
+lib/colorspace/oklab.ts                    OKLab to sRGB conversion and gamut check
+lib/colorspace/colorGrid.ts                grid plus a color per point, out-of-gamut points dropped
+__tests__/colorspace*.test.ts              Vitest tests for the grid, the OKLab math and the color grid
 app/globals.css                            .colorspace-* styles
 ```
 
@@ -43,7 +45,7 @@ Keep testable logic in `lib/colorspace/` as pure functions. Only the scene compo
 Each version is a small chunk that can be checked on its own.
 
 - [x] **v0.1: Skeleton.** 10×10×10 grid of plain dots, orbit controls, gray background, running inside Next.
-- [ ] **v0.2: Real colors.** OKLab grid converted to sRGB (`culori`), rendered unlit. Out-of-gamut points are skipped. Check that three's color management doesn't alter the values.
+- [x] **v0.2: Real colors.** OKLab grid converted to sRGB, rendered unlit. Out-of-gamut points are skipped (about 106 of 1,000 dots survive at 10³). The conversion is hand-written in `lib/colorspace/oklab.ts`, so no color library is needed yet.
 - [ ] **v0.3: Impostor spheres.** Camera-facing quads with a shader-drawn circle, plus a user-controlled radius slider.
 - [ ] **v0.4: Floating navigation.** Fly-through camera (touch drag and pinch on mobile, mouse and WASD on desktop), smooth zoom, live coordinate readout, depth fog.
 - [ ] **v0.5: Polish.** Overlap clamp (spheres touch but never overlap), adaptive background, out-of-gamut ghost dots.
@@ -56,6 +58,6 @@ Both share the same core through v0.4. Mobile uses touch controls only, with cap
 
 ## Notes
 
-- Dependencies: `three` and `@types/three` (v0.2 adds `culori`).
+- Dependencies: `three` and `@types/three`. `culori` is optional later, for the v0.7 color-space toggle (HSL, Lab).
 - No WebGL: the page shows a short message instead of a blank canvas.
 - Baseline grid of 10³ (1,000 dots), to be raised once the render path is profiled.
