@@ -1,6 +1,6 @@
 # Christina's Cozy Chaos
 
-A personal site + small app suite. Landing page at `/`, with six sub-apps: Cascades (game), the Infinitely Repeatable Bowl (calorie calculator), Blossom (chore tracker), a Writing tool for authors, a Chord Machine, and Hourly (activity log).
+A personal site + small app suite. Landing page at `/`, with eight sub-apps: Cascades (game), the Infinitely Repeatable Bowl (calorie calculator), Blossom (chore tracker), a Writing tool for authors, a Chord Machine, Hourly (activity log), Color Space (a 3D map of color) and Crochet (stitch preview).
 
 ## App Itself
 
@@ -57,6 +57,52 @@ Apply the migration with `npx prisma migrate deploy` (adds `HourlyEntry`, `Hourl
 ### Version History
 #### v1.0 — 2026-10-06
 - Initial launch: quick-add chips, tags with filtering, gap-based durations with a 4am day boundary, edit history with diffs, delete, per-day summary
+
+---
+
+## Crochet
+A stitch preview at `/crochet`: pick a swatch and see roughly how the fabric will look before picking up a hook. Public page, no login required.
+
+- **Swatches:** single crochet, hdc back loop only, camel, post stitch rib, basketweave, waffle, griddle and herringbone hdc, each with its written row-by-row pattern (US terms)
+- **Views:** right side or wrong side, yarn color, and a stitch graph showing what each stitch is worked into
+- **Glyph gallery:** `/crochet/gallery` shows every stitch and insertion from both sides
+
+The pattern compiler, layout and face rules are pure functions in `lib/crochet/`, with tests in `__tests__/crochet*.test.ts`. The full design and roadmap are in `design/crochet-plan.md`, and stitch and project ideas are in `design/crochet-ideas.md`.
+
+### Status
+v0.1 (swatch on screen) is done and v0.2 (texture) is mostly done.
+
+### Up Next
+- Alpine swatch, which needs stitches worked two rows down
+- A control for per-row color
+- Comparing each swatch with a real one and tuning the glyphs
+- v0.3: a builder for designing swatches without editing code
+
+### Version History
+#### v0.2 (in progress) — 2026-12-31
+- Back, front and third loop and post stitches, shown correctly from either side
+- Added waffle, griddle and herringbone swatches and the glyph gallery
+
+#### v0.1
+- Initial build: pattern compiler, flat layout, SVG glyphs and stitch graph view
+
+---
+
+## Color Space
+An interactive 3D map of color at `/colorspace`: a grid of dots in the OKLab color space, each painted with the color found at that point. Lightness runs vertically (dark at the top), with green to red and blue to yellow on the other two axes. Colors a screen can't show are skipped, so the dots trace the shape of the sRGB gamut. Drag to orbit, pinch or scroll to zoom. Public page, no login required.
+
+Built with three.js. The grid and color math are pure functions in `lib/colorspace/`, with tests in `__tests__/colorspace*.test.ts`. The design and roadmap are in `design/colorspace-plan.md`.
+
+### Up Next
+- Smoother spheres drawn by a shader, with a radius slider
+- Fly-through navigation with a live coordinate readout
+
+### Version History
+#### v0.2 — 2026-12-31
+- Dots painted with their real OKLab colors, with out-of-gamut points skipped
+
+#### v0.1
+- A 10×10×10 grid of plain dots with orbit controls on a neutral gray background
 
 ---
 

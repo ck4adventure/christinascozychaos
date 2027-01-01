@@ -38,6 +38,7 @@ export default function Home() {
             <Link href="/chord-machine" className="chip">🎹 Chord Machine</Link>
             <Link href="/colorspace" className="chip">🌈 Color Space</Link>
             <Link href="/hourly" className="chip">⏱️ Hourly Log</Link>
+            <Link href="/crochet" className="chip">🧶 Crochet Swatches</Link>
             {/* <span className="chip">✨ More Randomness Soon!</span> */}
           </div>
 

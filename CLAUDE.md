@@ -36,7 +36,7 @@ npx vitest run __tests__/board.test.ts
 - `/repeatable-bowl` — Meal-prep bowl calculator (`build`, `shopping`, `prep`, `calories`, `storage`)
 - `/cascades` — Match-3 puzzle game
 - `/chord-machine` — Chord/progression generator (Tone.js, public, loaded with `next/dynamic` `ssr: false`)
-- `/crochet` — Crochet stitch preview (public, not linked from `/` yet). Plan: `design/crochet-plan.md`
+- `/crochet` — Crochet stitch preview (public; glyph gallery at `/crochet/gallery`). Plan: `design/crochet-plan.md`
 - `/login` — Login page
 
 **Key directories:**
