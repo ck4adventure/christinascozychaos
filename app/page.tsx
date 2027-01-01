@@ -15,6 +15,8 @@ const FEATURES = [
     emoji: "🌸",
     name: "Blossom Chore Tracker",
     description: "Keep up with chores and self-care, with a flower for each task you finish.",
+    isPrivate: true,
+    demoHref: "/blossom-demo",
   },
   {
     href: "/cascades",
@@ -27,6 +29,8 @@ const FEATURES = [
     emoji: "🖋️",
     name: "Writing Tool for Authors",
     description: "Organize writing projects into sections, with notes alongside your draft.",
+    isPrivate: true,
+    demoHref: "/writing-demo",
   },
   {
     href: "/chord-machine",
@@ -45,6 +49,7 @@ const FEATURES = [
     emoji: "⏱️",
     name: "Hourly Log",
     description: "Log what you just finished and see where the day went.",
+    isPrivate: true,
   },
   {
     href: "/crochet",
@@ -74,19 +79,30 @@ export default function Home() {
             somewhat organized and wonderfully random.
           </p>
 
-          <p className="subtext">Apps, recipes & everyday chaos — coming together</p>
-
           <ul className="home-cards">
             {FEATURES.map((feature) => (
               <li key={feature.href}>
-                <Link href={feature.href} className="home-card">
+                <div className="home-card">
                   {/* Placeholder until each feature has its own image */}
                   <span className="home-card-image" aria-hidden="true">{feature.emoji}</span>
-                  <span className="home-card-body">
-                    <h2 className="home-card-name">{feature.name}</h2>
-                    <span className="home-card-description">{feature.description}</span>
-                  </span>
-                </Link>
+                  <div className="home-card-body">
+                    <h2 className="home-card-name">
+                      {/* Stretched over the whole card in CSS */}
+                      <Link href={feature.href} className="home-card-link">{feature.name}</Link>
+                    </h2>
+                    <p className="home-card-description">{feature.description}</p>
+                    {feature.isPrivate && (
+                      <div className="home-card-footer">
+                        <span className="home-card-label">Private</span>
+                        {feature.demoHref && (
+                          <Link href={feature.demoHref} className="home-card-demo">
+                            Try the demo<span className="sr-only"> of {feature.name}</span>
+                          </Link>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
