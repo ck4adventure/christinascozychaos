@@ -3,7 +3,7 @@ import type { GlyphId } from '@/lib/crochet/types';
 
 // Glyphs are drawn upright in a local frame: the base (where the legs land)
 // is at (0, 0) and the top is at (0, -h). SwatchSvg positions and rotates them.
-// Paint comes from the .cg-* classes in globals.css, driven by --yarn.
+// Paint comes from the .cg-* classes in app/styles/crochet.css, driven by --yarn.
 
 interface Props {
   glyph: GlyphId;

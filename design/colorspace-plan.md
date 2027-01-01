@@ -35,7 +35,7 @@ lib/colorspace/grid.ts                     pure grid math (testable without a DO
 lib/colorspace/oklab.ts                    OKLab to sRGB conversion and gamut check
 lib/colorspace/colorGrid.ts                grid plus a color per point, out-of-gamut points dropped
 __tests__/colorspace*.test.ts              Vitest tests for the grid, the OKLab math and the color grid
-app/globals.css                            .colorspace-* styles
+app/styles/colorspace.css                  .colorspace-* styles
 ```
 
 Keep testable logic in `lib/colorspace/` as pure functions. Only the scene component touches three.js.

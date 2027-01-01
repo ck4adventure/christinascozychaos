@@ -1,0 +1,542 @@
+/* Writing tool: editor, and the breakpoints for the whole tool. */
+
+/* ============================================================
+   EDITOR SHELL
+   ============================================================ */
+
+.writing-editor-shell {
+  display: flex;
+  height: 100dvh;
+  background: var(--plum-deep);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  position: relative;
+}
+
+.writing-editor-shell.mounted { opacity: 1; }
+
+/* ---- Desktop sidebar ---- */
+.writing-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border-section);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.25rem 0;
+}
+
+.writing-sidebar-brand {
+  padding: 0 1.1rem 1rem;
+  border-bottom: 1px solid var(--color-border-section);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.link-subtle {
+  font-family: var(--font-josefin), sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plum-light);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link-subtle:hover { color: var(--amber); }
+
+.link-subtle--button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: block;
+  text-align: left;
+  padding: 0.4rem 0;
+}
+
+.link-subtle--bordered {
+  border-top: 1px solid var(--color-border-section);
+  margin: 0.75rem 1.1rem 0;
+}
+
+.writing-sidebar-project-title {
+  font-family: var(--font-cormorant), serif;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--cream-light);
+  text-decoration: none;
+  line-height: 1.3;
+  display: block;
+}
+
+.writing-sidebar-sections {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.writing-sidebar-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  font-weight: 300;
+  padding: 0 1.1rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.writing-sidebar-section {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem 0.5rem 1.1rem;
+  transition: background 0.15s ease;
+  border-left: 2px solid transparent;
+}
+
+.writing-sidebar-section:hover { background: var(--color-bg-nav-hover); }
+
+.writing-sidebar-section--active {
+  background: var(--color-bg-nav-active);
+  border-left-color: var(--color-border-nav-active);
+}
+
+.writing-sidebar-section-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.writing-sidebar-section-num {
+  font-family: var(--font-josefin), sans-serif;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: var(--amber);
+  flex-shrink: 0;
+}
+
+.writing-sidebar-section-name {
+  font-family: var(--font-cormorant), serif;
+  font-size: 0.9rem;
+  color: var(--cream);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.writing-sidebar-section--active .writing-sidebar-section-name { color: var(--cream-light); }
+
+.center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* ---- Main editor column ---- */
+.writing-editor-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  position: relative;
+}
+
+/* Fixed, centered save control — lives where the cursor ends up after writing */
+.writing-save-bar {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--color-bg-nav);
+  border: 1px solid var(--color-border-default);
+  border-radius: 100px;
+  padding: 0.5rem 1rem;
+  z-index: 30;
+}
+
+@media (max-width: 767px) {
+  .writing-save-bar {
+    bottom: calc(56px + 0.75rem);
+  }
+}
+
+/* Top bar — mobile adds a back link, desktop hides it */
+.writing-editor-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 3rem; /* clears the fixed global .top-bar (Home/Sign out/theme toggle) */
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--color-border-section);
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent);
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Hidden by default; shown on mobile */
+.writing-topbar-mobile-brand { display: none; }
+
+.writing-editor-title-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.writing-editor-section-title {
+  font-family: var(--font-cormorant), serif;
+  font-size: 1.3rem;
+  font-weight: 300;
+  color: var(--cream-light);
+  margin: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.writing-editor-section-title:hover { color: var(--amber); }
+
+
+.writing-editor-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.writing-save-indicator {
+  font-family: var(--font-josefin), sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: opacity 0.3s ease;
+  min-width: 60px;
+  text-align: right;
+}
+
+.writing-save-indicator--idle   { opacity: 0; color: var(--plum-light); }
+.writing-save-indicator--saving { opacity: 1; color: var(--plum-light); }
+.writing-save-indicator--saved  { opacity: 1; color: var(--amber); }
+.writing-save-indicator--error  { opacity: 1; color: var(--color-danger); }
+
+.writing-notes-toggle {
+  background: none;
+  border: 1px solid var(--color-border-chip);
+  border-radius: 100px;
+  padding: 0.3rem 0.8rem;
+  color: var(--plum-light);
+  font-family: var(--font-josefin), sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.writing-notes-toggle--open,
+.writing-notes-toggle:hover {
+  border-color: var(--color-border-chip-hover);
+  color: var(--amber);
+}
+
+.writing-notes-count {
+  background: var(--color-bg-chip-hover);
+  border-radius: 100px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.55rem;
+  color: var(--amber);
+}
+
+/* Editor scroll area */
+.writing-editor-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2rem 3rem;
+  max-width: 780px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Tiptap prose */
+.writing-editor-body {
+  outline: none;
+  font-family: var(--font-cormorant), serif;
+  font-size: 1.15rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--cream);
+  min-height: 60vh;
+}
+
+.writing-editor-body p { margin: 0 0 1em; }
+
+.writing-editor-body h1,
+.writing-editor-body h2,
+.writing-editor-body h3 {
+  font-family: var(--font-cormorant), serif;
+  font-weight: 300;
+  color: var(--cream-light);
+  margin: 1.5em 0 0.5em;
+}
+
+.writing-editor-body h1 { font-size: 1.8rem; }
+.writing-editor-body h2 { font-size: 1.4rem; }
+.writing-editor-body h3 { font-size: 1.15rem; }
+
+.writing-editor-body blockquote {
+  border-left: 2px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+  margin: 1em 0;
+  padding-left: 1.2em;
+  color: var(--plum-light);
+}
+
+.writing-editor-body strong { color: var(--cream-light); font-weight: 600; }
+.writing-editor-body em { color: var(--cream-light); }
+
+.writing-editor-body ul,
+.writing-editor-body ol {
+  padding-left: 1.5em;
+  margin: 0.5em 0 1em;
+}
+
+.writing-editor-body li { margin-bottom: 0.3em; }
+
+.writing-editor-body hr {
+  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--color-primary) 20%, transparent);
+  margin: 2em 0;
+}
+
+.writing-editor-body .ProseMirror-focused { caret-color: var(--amber); }
+
+/* Prev / next chapter nav */
+.writing-editor-nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  border-top: 1px solid var(--color-border-section);
+  flex-shrink: 0;
+}
+
+.writing-prev-next {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--plum-light);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.writing-prev-next:hover { color: var(--amber); }
+
+/* ---- Desktop notes panel ---- */
+.writing-notes-panel {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border-section);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.writing-notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.1rem 0.75rem;
+  border-bottom: 1px solid var(--color-border-section);
+}
+
+.writing-notes-close {
+  background: none;
+  border: none;
+  color: var(--plum-light);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0.1rem 0.3rem;
+  transition: color 0.2s ease;
+}
+
+.writing-notes-close:hover { color: var(--cream); }
+
+.writing-notes-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.writing-notes-empty {
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--plum-light);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.writing-note {
+  background: var(--color-bg-input);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.writing-note-body {
+  flex: 1;
+  font-family: var(--font-cormorant), serif;
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: var(--color-text-body);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.writing-note-delete {
+  font-size: 1rem;
+  padding: 0;
+}
+
+.writing-note-form {
+  padding: 0.75rem;
+  border-top: 1px solid var(--color-border-section);
+}
+
+/* ---- Mobile panel (sections or notes tab) ---- */
+.writing-mobile-panel {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 4rem; /* clear tab bar */
+}
+
+.writing-mobile-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.1rem 0.75rem;
+  border-bottom: 1px solid var(--color-border-section);
+}
+
+.writing-mobile-section-list {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+}
+
+.writing-mobile-section-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.8rem 1.1rem;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  width: 100%;
+}
+
+.writing-mobile-section-item:hover { background: var(--color-bg-nav-hover); }
+
+.writing-mobile-section-item--active {
+  background: var(--color-bg-nav-active);
+  border-left-color: var(--color-border-nav-active);
+}
+
+/* ---- Mobile bottom tab bar ---- */
+/* Writing cards use a lighter base than the site-wide card variable */
+.writing-project-card,
+.writing-new-form {
+  background: color-mix(in srgb, var(--plum-deep) 28%, transparent);
+}
+
+[data-theme="light"] .writing-project-card,
+[data-theme="light"] .writing-new-form {
+  background: rgba(255, 255, 255, 0.88);
+  border-color: color-mix(in srgb, var(--plum-mid) 18%, transparent);
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+
+/* Desktop: 2-column project cards */
+@media (min-width: 640px) {
+  .writing-project-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Mobile: writing page nav goes inline below the title */
+@media (max-width: 767px) {
+  .writing-page-topnav {
+    position: static;
+    justify-content: center;
+    margin-top: 0.75rem;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Mobile: switch editor to tab-based layout */
+@media (max-width: 767px) {
+  /* Visibility toggles */
+  .writing-mobile-only  { display: flex; }
+  .writing-desktop-only { display: none !important; }
+
+  /* Hide the desktop sidebar */
+  .writing-sidebar { display: none; }
+
+  /* Show mobile back link in topbar */
+  .writing-topbar-mobile-brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Hide the editor area when not on write tab */
+  .writing-mobile-hidden { display: none !important; }
+
+  /* Tighter topbar padding on small screens */
+  .writing-editor-topbar {
+    padding: 0.6rem 1rem;
+  }
+
+  /* Narrower title on mobile */
+  .writing-editor-section-title {
+    font-size: 1.1rem;
+  }
+
+  /* Less horizontal padding in the editor itself */
+  .writing-editor-content {
+    padding: 1.25rem 1.1rem 5rem; /* bottom padding clears tab bar */
+  }
+
+  /* Nudge save indicator to be tighter */
+  .writing-save-indicator { min-width: 50px; font-size: 0.55rem; }
+
+  /* Project/section list pages: single column on mobile regardless */
+  .writing-project-list { grid-template-columns: 1fr; }
+}

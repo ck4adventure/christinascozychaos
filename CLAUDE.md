@@ -41,7 +41,7 @@ npx vitest run __tests__/board.test.ts
 - `/login` — Login page
 
 **Key directories:**
-- `app/` — Pages, `api/` route handlers, `hooks/` (`useTasks`, `useDemoTasks`, `useHourly`), `globals.css`
+- `app/` — Pages, `api/` route handlers, `hooks/` (`useTasks`, `useDemoTasks`, `useHourly`), `globals.css` (imports only), `styles/` (one stylesheet per area)
 - `components/` — Client components; subfolders `hourly/`, `writing/`, `cascades/`, `chordmachine/`; Blossom components are at the top level
 - `lib/` — Pure logic and helpers: `data.ts` (task library), `taskFilter.ts` (scheduling), `storage.ts` (localStorage helpers used by demos, plus `generateId`, date helpers), `cascades/board.ts` (match-3 engine), `hourly.ts` (Hourly logic), `hourlyApi.ts` (Hourly API mappers), `writing*.ts` (writing client, swappable between API and demo), `crochet/` (crochet stitch model: compile → layout → projection; no DOM)
 - `types/index.ts` — Shared interfaces
@@ -57,7 +57,7 @@ npx vitest run __tests__/board.test.ts
 
 ## Design System
 
-The site uses a **Material 3–style** system: neutral/deep-purple tonal palette, Inter typography, elevation-based cards, and a light/dark theme. All shared styles live in `app/globals.css`; Tailwind CSS 4 is available but custom classes are preferred. CSS Modules are used only for `CascadesGame.module.css` and `ChordMachine.module.css`. The earlier plum/amber palette, Cormorant/Josefin fonts and the mesh/orb/spark/noise decoration were removed in the v1.0 redesign; do not reintroduce them.
+The site uses a **Material 3–style** system: neutral/deep-purple tonal palette, Inter typography, elevation-based cards, and a light/dark theme. Styles live in `app/styles/`, one file per area, imported in cascade order by `app/globals.css`: tokens and base in `tokens.css`, shared primitives in `shared.css`, then a file per app. Add an app's rules to its own file, and a new file to the import list; Tailwind CSS 4 is available but custom classes are preferred. CSS Modules are used only for `CascadesGame.module.css` and `ChordMachine.module.css`. The earlier plum/amber palette, Cormorant/Josefin fonts and the mesh/orb/spark/noise decoration were removed in the v1.0 redesign; do not reintroduce them.
 
 ### Tokens
 
@@ -73,7 +73,7 @@ Dark is the default. Light overrides live under `[data-theme="light"]`, and `The
 
 Single font: **Inter** (`--font-inter`, weights 400–700), loaded in `app/layout.tsx`. Eyebrow labels are small (~0.7rem), uppercase with modest letter-spacing, in `--color-primary`. Page titles are regular-to-medium weight, not italic serif.
 
-### Shared primitives (in `globals.css`)
+### Shared primitives (in `app/styles/shared.css`)
 
 - **Buttons:** `.btn` with `.btn--primary`, `.btn--outline`, `.btn--text`, `.btn--link`, `.btn--danger`; `.btn-icon` has no base style
 - **Cards:** `.card`, `.card--outlined`, `.card-title`
