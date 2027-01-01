@@ -3,13 +3,11 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { safeRedirectPath } from '@/lib/redirect';
 
-/** Where to go after signing in, taken from ?from=. */
 function getDestination(): string {
-  const from = new URLSearchParams(window.location.search).get('from') ?? '';
-  // Only accept internal paths; reject empty, external, or protocol-relative values
-  // (browsers normalize a leading "/\" into "//", so backslash must be rejected too)
-  return /^\/(?!\/|\\)/.test(from) ? from : '/blossom';
+  const from = new URLSearchParams(window.location.search).get('from');
+  return safeRedirectPath(from, window.location.origin);
 }
 
 export default function LoginPage() {
