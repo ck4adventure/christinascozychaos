@@ -36,12 +36,13 @@ npx vitest run __tests__/board.test.ts
 - `/repeatable-bowl` — Meal-prep bowl calculator (`build`, `shopping`, `prep`, `calories`, `storage`)
 - `/cascades` — Match-3 puzzle game
 - `/chord-machine` — Chord/progression generator (Tone.js, public, loaded with `next/dynamic` `ssr: false`)
+- `/crochet` — Crochet stitch preview (public; glyph gallery at `/crochet/gallery`). Plan: `design/crochet-plan.md`
 - `/login` — Login page
 
 **Key directories:**
 - `app/` — Pages, `api/` route handlers, `hooks/` (`useTasks`, `useDemoTasks`, `useHourly`), `globals.css`
 - `components/` — Client components; subfolders `hourly/`, `writing/`, `cascades/`, `chordmachine/`; Blossom components are at the top level
-- `lib/` — Pure logic and helpers: `data.ts` (task library), `taskFilter.ts` (scheduling), `storage.ts` (localStorage helpers used by demos, plus `generateId`, date helpers), `cascades/board.ts` (match-3 engine), `hourly.ts` (Hourly logic), `hourlyApi.ts` (Hourly API mappers), `writing*.ts` (writing client, swappable between API and demo)
+- `lib/` — Pure logic and helpers: `data.ts` (task library), `taskFilter.ts` (scheduling), `storage.ts` (localStorage helpers used by demos, plus `generateId`, date helpers), `cascades/board.ts` (match-3 engine), `hourly.ts` (Hourly logic), `hourlyApi.ts` (Hourly API mappers), `writing*.ts` (writing client, swappable between API and demo), `crochet/` (crochet stitch model: compile → layout → projection; no DOM)
 - `types/index.ts` — Shared interfaces
 - `__tests__/` — Vitest unit tests. Environment is `node` (no DOM), so keep testable logic in pure functions in `lib/`
 - `design/` — Product docs, plans and design assets (some are historical)
