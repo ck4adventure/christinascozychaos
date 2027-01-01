@@ -63,6 +63,7 @@ Blossom, the Writing Tool and Hourly need a Postgres database and login credenti
 | `npm run build` | Production build |
 | `npm test` | Run the tests |
 | `npm run lint` | Run ESLint |
+| `npm run typecheck` | Check types |
 | `npm run db:studio` | Browse the database in Prisma Studio |
 
 ## Project Layout

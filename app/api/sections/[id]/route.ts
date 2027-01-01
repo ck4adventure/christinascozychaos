@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { dbSectionToApi } from '@/lib/writing';
@@ -20,7 +21,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
   try {
     const { id } = await params;
     const body = await request.json();
-    const data: { title?: string; content?: unknown } = {};
+    const data: Prisma.SectionUpdateInput = {};
     if (body.title !== undefined) data.title = body.title;
     if (body.content !== undefined) data.content = body.content;
     const section = await prisma.section.update({ where: { id }, data });

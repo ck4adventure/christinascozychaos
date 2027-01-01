@@ -8,6 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev           # Development server (Turbopack)
 npm run build         # prisma generate + production build
 npm run lint          # ESLint
+npm run typecheck     # next typegen + tsc (CI runs lint, typecheck and test)
 npm run test          # Run tests once (Vitest)
 npm run test:watch    # Watch mode
 npm run test:coverage # Coverage report

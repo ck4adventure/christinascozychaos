@@ -41,10 +41,13 @@ export function useDemoTasks() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const existing = demoStorage.getTasks();
-    setTasks(existing.length > 0 ? existing : seedDemoTasks());
-    setLogs(demoStorage.getLogs());
-    setLoading(false);
+    // localStorage only exists in the browser, so load after the first render.
+    queueMicrotask(() => {
+      const existing = demoStorage.getTasks();
+      setTasks(existing.length > 0 ? existing : seedDemoTasks());
+      setLogs(demoStorage.getLogs());
+      setLoading(false);
+    });
   }, []);
 
   const tasksWithStatus: TaskWithStatus[] = tasks.map((task) => {

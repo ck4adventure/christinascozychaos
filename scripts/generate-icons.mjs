@@ -1,6 +1,9 @@
-const sharp = require('sharp');
-const path = require('path');
-const fs = require('fs');
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import sharp from 'sharp';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SVG_PATH = path.join(__dirname, '..', 'public', 'ccc-logo.svg');
 const OUT_DIR  = path.join(__dirname, '..', 'public', 'icons');

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { useMounted } from '@/app/hooks/useMounted';
 import { ApiProject, ProjectType } from '@/lib/writing';
 import { useWritingClient } from '@/components/writing/WritingClientContext';
 
@@ -14,7 +15,7 @@ const TYPE_LABELS: Record<ProjectType, string> = {
 export default function ProjectListView() {
   const router = useRouter();
   const { client, basePath, demo } = useWritingClient();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [projects, setProjects] = useState<ApiProject[]>([]);
   const [loading, setLoading] = useState(true);
   const [creating, setCreating] = useState(false);
@@ -24,17 +25,10 @@ export default function ProjectListView() {
   const [deleteId, setDeleteId] = useState<string | null>(null);
 
   useEffect(() => {
-    setMounted(true);
-    fetchProjects();
-  }, []);
-
-  async function fetchProjects() {
-    try {
-      setProjects(await client.listProjects());
-    } finally {
-      setLoading(false);
-    }
-  }
+    client.listProjects()
+      .then(setProjects)
+      .finally(() => setLoading(false));
+  }, [client]);
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault();

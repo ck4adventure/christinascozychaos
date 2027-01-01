@@ -10,17 +10,19 @@ const WIDTH = 8;
 const HEIGHT = 8;
 
 export default function CascadesGame() {
-  const board = useRef(new Board(WIDTH, HEIGHT, COLORS));
+  const [initialBoard] = useState(() => {
+    const b = new Board(WIDTH, HEIGHT, COLORS);
+    b.initialize();
+    return b;
+  });
+  const board = useRef(initialBoard);
   const tileRefs = useRef<(HTMLDivElement | null)[]>(Array(WIDTH * HEIGHT).fill(null));
   const draggedId = useRef<number | null>(null);
   const draggedType = useRef<ColorType | null>(null);
   const replacedId = useRef<number | null>(null);
   const replacedType = useRef<ColorType | null>(null);
 
-  const [grid, setGrid] = useState<ColorType[]>(() => {
-    board.current.initialize();
-    return [...board.current.grid];
-  });
+  const [grid, setGrid] = useState<ColorType[]>(() => [...initialBoard.grid]);
   const [score, setScore] = useState(0);
   const [dropSpeed, setDropSpeed] = useState(200);
   const [showHowToModal, setShowHowToModal] = useState(false);
