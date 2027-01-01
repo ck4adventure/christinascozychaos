@@ -10,17 +10,17 @@ describe('getRandomFlower', () => {
 });
 
 describe('getFlowerForCategory', () => {
-  it('always returns white_lotus for seeking', () => {
+  it('returns a seeking flower for seeking', () => {
     for (let i = 0; i < 30; i++) {
-      expect(getFlowerForCategory('seeking')).toBe('white_lotus');
+      expect(['white_lotus', 'passionflower']).toContain(getFlowerForCategory('seeking'));
     }
   });
 
-  it('never returns white_lotus for non-seeking categories', () => {
+  it('never returns a seeking flower for non-seeking categories', () => {
     const standard = ['home', 'hygiene', 'movement', 'skills'] as const;
     for (const cat of standard) {
       for (let i = 0; i < 20; i++) {
-        expect(getFlowerForCategory(cat)).not.toBe('white_lotus');
+        expect(['white_lotus', 'passionflower']).not.toContain(getFlowerForCategory(cat));
       }
     }
   });
