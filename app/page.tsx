@@ -3,11 +3,62 @@ import Link from "next/link";
 
 import { useMounted } from "@/app/hooks/useMounted";
 
+const FEATURES = [
+  {
+    href: "/repeatable-bowl",
+    emoji: "🥣",
+    name: "Infinitely Repeatable Meal",
+    description: "Build a meal-prep bowl, then get the shopping list, prep steps and calories.",
+  },
+  {
+    href: "/blossom",
+    emoji: "🌸",
+    name: "Blossom Chore Tracker",
+    description: "Keep up with chores and self-care, with a flower for each task you finish.",
+  },
+  {
+    href: "/cascades",
+    emoji: "🟪",
+    name: "Cascades Game",
+    description: "A match-3 puzzle: line up tiles and watch the chain reactions.",
+  },
+  {
+    href: "/writing",
+    emoji: "🖋️",
+    name: "Writing Tool for Authors",
+    description: "Organize writing projects into sections, with notes alongside your draft.",
+  },
+  {
+    href: "/chord-machine",
+    emoji: "🎹",
+    name: "Chord Machine",
+    description: "Generate chord progressions and hear them played back.",
+  },
+  {
+    href: "/colorspace",
+    emoji: "🌈",
+    name: "Color Space",
+    description: "Float through an interactive 3D map of color.",
+  },
+  {
+    href: "/hourly",
+    emoji: "⏱️",
+    name: "Hourly Log",
+    description: "Log what you just finished and see where the day went.",
+  },
+  {
+    href: "/crochet",
+    emoji: "🧶",
+    name: "Crochet Swatches",
+    description: "Stack rows of stitches and preview how the fabric will look.",
+  },
+];
+
 export default function Home() {
   const mounted = useMounted();
 
   return (
-    <div className="page">
+    <div className="page page--home">
         <div className={`content ${mounted ? "visible" : ""}`}>
           <p className="eyebrow">Welcome to</p>
 
@@ -25,18 +76,20 @@ export default function Home() {
 
           <p className="subtext">Apps, recipes & everyday chaos — coming together</p>
 
-          <div className="chips">
-            {/* <span className="chip">🍜 Recipe Box</span> */}
-            <Link href="/repeatable-bowl" className="chip">🥣 Infinitely Repeatable Meal</Link>
-            <Link href="/blossom" className="chip">🌸 Blossom Chore Tracker</Link>
-            <Link href="/cascades" className="chip">Cascades Game 🟪🟪🟦</Link>
-            <Link href="/writing" className="chip">Writing Tool for Authors 🖋️</Link>
-            <Link href="/chord-machine" className="chip">🎹 Chord Machine</Link>
-            <Link href="/colorspace" className="chip">🌈 Color Space</Link>
-            <Link href="/hourly" className="chip">⏱️ Hourly Log</Link>
-            <Link href="/crochet" className="chip">🧶 Crochet Swatches</Link>
-            {/* <span className="chip">✨ More Randomness Soon!</span> */}
-          </div>
+          <ul className="home-cards">
+            {FEATURES.map((feature) => (
+              <li key={feature.href}>
+                <Link href={feature.href} className="home-card">
+                  {/* Placeholder until each feature has its own image */}
+                  <span className="home-card-image" aria-hidden="true">{feature.emoji}</span>
+                  <span className="home-card-body">
+                    <h2 className="home-card-name">{feature.name}</h2>
+                    <span className="home-card-description">{feature.description}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
 
           <p className="signature">
             Built with love & <span>more than a few detours</span> by Christina
