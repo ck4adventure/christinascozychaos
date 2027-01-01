@@ -1,0 +1,60 @@
+/* Color Space. */
+
+/* ─── Color Space (/colorspace) ─────────────────────────────────────────────── */
+
+/* Neutral gray is intentional and theme-independent: the surrounding color
+   changes how every dot is perceived, so it must not follow light/dark mode. */
+.colorspace-page {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background: #808080;
+  overflow: hidden;
+}
+
+.colorspace-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* OrbitControls owns touch gestures; stop the browser scrolling/zooming */
+  touch-action: none;
+}
+
+.colorspace-home {
+  position: fixed;
+  top: 1.1rem;
+  left: 1.25rem;
+  z-index: 200;
+  min-height: 44px;
+}
+
+.colorspace-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-card);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.colorspace-page[data-webgl-failed="true"] .colorspace-canvas {
+  display: none;
+}
+
+.colorspace-page[data-webgl-failed="true"]::after {
+  content: "This page needs WebGL, which isn't available in this browser.";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--color-on-surface);
+}

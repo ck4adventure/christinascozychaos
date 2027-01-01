@@ -22,7 +22,7 @@ A personal site and a growing collection of small apps, built with Next.js and h
 - **Framework:** Next.js (App Router), React and TypeScript
 - **Data:** Postgres (Neon) through Prisma
 - **Auth:** single-user login with iron-session
-- **Styling:** a Material 3–inspired design system with a deep purple accent, Inter type, and light and dark themes that follow the system preference until toggled. Shared tokens and primitives live in `app/globals.css`.
+- **Styling:** a Material 3–inspired design system with a deep purple accent, Inter type, and light and dark themes that follow the system preference until toggled. Shared tokens and primitives live in `app/styles/`, alongside one stylesheet per app.
 - **Libraries:** Tiptap (editor), dnd-kit (drag to reorder), three.js (Color Space), Tone.js (Chord Machine)
 - **Testing:** Vitest
 

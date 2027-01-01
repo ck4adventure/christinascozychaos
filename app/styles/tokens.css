@@ -1,0 +1,191 @@
+/* Design tokens, light and dark themes, resets and base styles. */
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  /* Compatibility aliases — old font var names kept so page-specific CSS
+     doesn't need per-declaration edits after the Inter switch */
+  --font-cormorant: var(--font-inter);
+  --font-josefin: var(--font-inter);
+}
+
+/* ─── Global resets ─────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+::-webkit-scrollbar { width: 0; }
+
+/* ─── Design tokens ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* Material 3 baseline blue tonal palette */
+  --md-primary-40: #6750A4;
+  --md-primary-80: #D0BCFF;
+  --md-primary-90: #EADDFF;
+  --md-primary-30: #4F378B;
+  --md-primary-10: #21005D;
+  --md-neutral-99: #FDFCFF;
+  --md-neutral-95: #F1F0F4;
+  --md-neutral-90: #E1E2E6;
+  --md-neutral-50: #75777F;
+  --md-neutral-30: #44464F;
+  --md-neutral-20: #2E3036;
+  --md-neutral-10: #1A1C1E;
+  --md-error-40: #BA1A1A;
+  --md-error-80: #FFB4AB;
+  --md-error-90: #FFDAD6;
+  --md-error-10: #410002;
+
+  /* Semantic roles (dark, default) */
+  --color-bg:                    var(--md-neutral-10);
+  --color-surface:                #121316;
+  --color-surface-container:      #1E2022;
+  --color-surface-container-high: #292A2D;
+  --color-on-surface:             var(--md-neutral-90);
+  --color-on-surface-variant:     #C4C6D0;
+  --color-outline:                #8E9099;
+  --color-outline-variant:        #44464F;
+  --color-primary:                var(--md-primary-80);
+  --color-on-primary:             var(--md-primary-30);
+  --color-primary-container:      var(--md-primary-30);
+  --color-on-primary-container:   var(--md-primary-90);
+  --color-danger:                 var(--md-error-80);
+  --color-on-danger-container:    var(--md-error-90);
+
+  /* Elevation */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(0,0,0,.30), 0 1px 3px 1px rgba(0,0,0,.15);
+  --elevation-2: 0 1px 2px rgba(0,0,0,.30), 0 2px 6px 2px rgba(0,0,0,.15);
+  --elevation-3: 0 1px 3px rgba(0,0,0,.30), 0 4px 8px 3px rgba(0,0,0,.15);
+
+  /* Shape */
+  --radius-xs: 4px; --radius-sm: 8px; --radius-md: 12px;
+  --radius-lg: 16px; --radius-xl: 28px; --radius-full: 999px;
+
+  /* Spacing */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+
+  /* Interaction state layers */
+  --state-hover: 0.08; --state-focus: 0.10; --state-press: 0.10;
+
+  /* Compatibility aliases -- old primitive/token names kept so page-specific
+     CSS and inline TSX styles that reference them repaint without edits */
+  --plum-deep: var(--color-bg);
+  --plum-mid: var(--color-outline);
+  --plum-light: var(--color-on-surface-variant);
+  --amber: var(--color-primary);
+  --amber-deep: var(--color-primary);
+  --cream: var(--color-on-surface);
+  --cream-light: var(--color-on-surface);
+  --dark: var(--color-bg);
+
+  --color-bg-card:              var(--color-surface-container);
+  --color-border-card:          var(--color-outline-variant);
+  --color-border-section:       var(--color-outline-variant);
+  --color-bg-chip:              var(--color-surface-container-high);
+  --color-border-chip:          var(--color-outline-variant);
+  --color-bg-chip-hover:        var(--color-primary-container);
+  --color-border-chip-hover:    var(--color-primary);
+  --color-track:                var(--color-outline-variant);
+  --color-border-btn:           var(--color-outline);
+  --color-border-btn-hover:     var(--color-primary);
+  --color-focus-ring:           var(--color-primary);
+  --color-bg-nav-hover:         color-mix(in srgb, var(--color-primary) 8%, transparent);
+  --color-bg-nav-active:        var(--color-primary-container);
+  --color-border-nav-active:    var(--color-primary);
+
+  /* Text hierarchy */
+  --color-text-heading:         var(--color-on-surface);
+  --color-text-body:            var(--color-on-surface);
+  --color-text-muted:           var(--color-on-surface-variant);
+  --color-text-muted-soft:      var(--color-on-surface-variant);
+  --color-text-faint:           var(--color-outline);
+  --color-text-faded:           var(--color-outline);
+
+  /* Backgrounds */
+  --color-bg-blossom:           var(--color-bg);
+  --color-bg-modal-sheet:       var(--color-surface-container);
+  --color-bg-input:             var(--color-surface-container-high);
+  --color-bg-library-item:      var(--color-surface-container);
+  --color-bg-nav:               var(--color-surface);
+  --color-overlay:              rgba(0,0,0,0.6);
+  --color-checkbox-fill:        var(--color-primary-container);
+  --color-progress-track:       var(--color-outline-variant);
+  --color-handle:               var(--color-outline);
+  --color-btn-disabled-bg:      var(--color-surface-container-high);
+  --color-btn-disabled-text:    var(--color-outline);
+  --color-cta-text:             var(--color-on-primary);
+
+  /* Borders */
+  --color-border-default:       var(--color-outline-variant);
+  --color-border-active:        var(--color-primary);
+  --color-border-input:         var(--color-outline);
+
+  /* Misc */
+  --color-slider-glow:          color-mix(in srgb, var(--color-primary) 40%, transparent);
+  --color-slider-glow-hover:    color-mix(in srgb, var(--color-primary) 70%, transparent);
+}
+
+/* ─── Light theme ───────────────────────────────────────────────────────────── */
+
+[data-theme="light"] {
+  --color-bg:                    var(--md-neutral-99);
+  --color-surface:                #FDFCFF;
+  --color-surface-container:      #F1F0F4;
+  --color-surface-container-high: #E9E7EC;
+  --color-on-surface:             var(--md-neutral-10);
+  --color-on-surface-variant:     #44474E;
+  --color-outline:                #74777F;
+  --color-outline-variant:        #C4C6D0;
+  --color-primary:                var(--md-primary-40);
+  --color-on-primary:             #FFFFFF;
+  --color-primary-container:      var(--md-primary-90);
+  --color-on-primary-container:   var(--md-primary-10);
+  --color-danger:                 var(--md-error-40);
+  --color-on-danger-container:    var(--md-error-10);
+
+  --elevation-1: 0 1px 2px rgba(0,0,0,.12), 0 1px 3px 1px rgba(0,0,0,.08);
+  --elevation-2: 0 1px 2px rgba(0,0,0,.12), 0 2px 6px 2px rgba(0,0,0,.08);
+  --elevation-3: 0 1px 3px rgba(0,0,0,.12), 0 4px 8px 3px rgba(0,0,0,.08);
+
+  --color-overlay: rgba(0,0,0,0.4);
+}
+
+[data-theme="light"] .blossom-nav-item--logout {
+  opacity: 0.65;
+}
+
+/* Mirrors [data-theme="light"] above -- applies before a manual choice is stored */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --color-bg:                    var(--md-neutral-99);
+    --color-surface:                #FDFCFF;
+    --color-surface-container:      #F1F0F4;
+    --color-surface-container-high: #E9E7EC;
+    --color-on-surface:             var(--md-neutral-10);
+    --color-on-surface-variant:     #44474E;
+    --color-outline:                #74777F;
+    --color-outline-variant:        #C4C6D0;
+    --color-primary:                var(--md-primary-40);
+    --color-on-primary:             #FFFFFF;
+    --color-primary-container:      var(--md-primary-90);
+    --color-on-primary-container:   var(--md-primary-10);
+    --color-danger:                 var(--md-error-40);
+    --color-on-danger-container:    var(--md-error-10);
+    --elevation-1: 0 1px 2px rgba(0,0,0,.12), 0 1px 3px 1px rgba(0,0,0,.08);
+    --elevation-2: 0 1px 2px rgba(0,0,0,.12), 0 2px 6px 2px rgba(0,0,0,.08);
+    --elevation-3: 0 1px 3px rgba(0,0,0,.12), 0 4px 8px 3px rgba(0,0,0,.08);
+    --color-overlay: rgba(0,0,0,0.4);
+  }
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+
+body {
+  background: var(--dark);
+  color: var(--color-text-body);
+  font-family: var(--font-josefin), sans-serif;
+}

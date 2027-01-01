@@ -14,7 +14,7 @@ const MAX_PIXEL_RATIO = 1.5; // keeps older phones comfortable
 
 // Neutral mid-gray on purpose, NOT a theme token: color perception depends on
 // its surroundings, so the backdrop must not change with light/dark mode.
-// Keep in sync with `.colorspace-page` in globals.css.
+// Keep in sync with `.colorspace-page` in app/styles/colorspace.css.
 const NEUTRAL_GRAY = 0x808080;
 
 export default function ColorSpaceScene() {

@@ -2,7 +2,7 @@
 
 > **Status (2026-12-31):** v0.1 done, v0.2 mostly done (alpine fixture, per-row color control and the real-swatch comparison remain). See the roadmap checkboxes.
 > Code: `lib/crochet/` (pure logic), `components/crochet/` (SVG + UI), `app/crochet/page.tsx`,
-> tests in `__tests__/crochet*.test.ts`, styles at the end of `app/globals.css` (`.crochet-*`, `.cg-*`).
+> tests in `__tests__/crochet*.test.ts`, styles in `app/styles/crochet.css` (`.crochet-*`, `.cg-*`).
 
 A crochet design tool for flat (and later, round) fabric. You build a swatch row by row out of real stitches, and it renders a **look-alike preview**: clean outlined glyphs with a hint of depth, so you can see roughly how the finished piece will look before you pick up a hook.
 
@@ -87,7 +87,7 @@ Lives inside the christinascozychaos Next.js site and follows its conventions (s
 - **TypeScript**, Next.js App Router page (`app/crochet/page.tsx`) with a `"use client"` component.
 - **Plain SVG** for rendering (no canvas, no chart libs). It's crisp, inspectable, stylable, and exportable.
 - **Vitest** (node environment) for the core. The core is pure functions and is very testable.
-- Styling: site tokens in `app/globals.css`; glyph paint derives light/dark shades from `--yarn` with `color-mix(in oklch, …)`.
+- Styling: site tokens from `app/styles/tokens.css`; glyph paint derives light/dark shades from `--yarn` with `color-mix(in oklch, …)`.
 - State: `useState` + `useMemo` today; `useReducer` once the builder UI lands (cheap undo/redo).
 - Persistence: `localStorage` first (like the demo apps), then JSON import/export. Postgres only if it ever needs to sync.
 
@@ -423,7 +423,7 @@ components/crochet/
 app/crochet/page.tsx         route
 app/crochet/gallery/page.tsx
 __tests__/crochet*.test.ts
-app/globals.css              .crochet-* and .cg-* styles
+app/styles/crochet.css       .crochet-* and .cg-* styles
 ```
 
 Not built yet: `validate.ts`, the row editor and the motif library.
