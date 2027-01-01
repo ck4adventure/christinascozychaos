@@ -4,6 +4,14 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
+/** Where to go after signing in, taken from ?from=. */
+function getDestination(): string {
+  const from = new URLSearchParams(window.location.search).get('from') ?? '';
+  // Only accept internal paths; reject empty, external, or protocol-relative values
+  // (browsers normalize a leading "/\" into "//", so backslash must be rejected too)
+  return /^\/(?!\/|\\)/.test(from) ? from : '/blossom';
+}
+
 export default function LoginPage() {
   const router = useRouter();
   const [username, setUsername] = useState('');
@@ -11,16 +19,9 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [visible, setVisible] = useState(false);
-  const [destination, setDestination] = useState('/blossom');
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const from = params.get('from') ?? '';
-    // Only accept internal paths; reject empty, external, or protocol-relative values
-    // (browsers normalize a leading "/\" into "//", so backslash must be rejected too)
-    const dest = /^\/(?!\/|\\)/.test(from) ? from : '/blossom';
-    setDestination(dest);
-
+    const dest = getDestination();
     fetch('/api/auth/session')
       .then((r) => r.json())
       .then(({ loggedIn }) => { if (loggedIn) router.replace(dest); });
@@ -41,7 +42,7 @@ export default function LoginPage() {
     });
 
     if (res.ok) {
-      window.location.href = destination;
+      window.location.href = getDestination();
     } else {
       setError('Invalid username or password.');
       setLoading(false);

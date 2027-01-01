@@ -33,18 +33,6 @@ export default function TaskModal({ editingTask, existingTaskNames, onSave, onDe
   const emojiPickerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (editingTask) {
-      setName(editingTask.name);
-      setEmoji(editingTask.emoji || '');
-      setCategory(editingTask.category);
-      setFrequency(editingTask.frequency);
-      setDayOfWeek(editingTask.dayOfWeek ?? 0);
-      setDayOfMonth(editingTask.dayOfMonth ?? 1);
-      setTab('custom');
-    }
-  }, [editingTask]);
-
-  useEffect(() => {
     if (!showEmojiPicker) return;
     const handler = (e: MouseEvent) => {
       if (emojiPickerRef.current && !emojiPickerRef.current.contains(e.target as Node)) {

@@ -1,14 +1,10 @@
 "use client";
 import Link from "next/link";
 
-import { useEffect, useState } from "react";
+import { useMounted } from "@/app/hooks/useMounted";
 
 export default function Home() {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
 
   return (
     <div className="page">

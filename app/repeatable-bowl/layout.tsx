@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useMounted } from "@/app/hooks/useMounted";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -17,12 +17,8 @@ export default function BowlLayout({
 }: Readonly<{
 	children: React.ReactNode;
 }>) {
-	const [mounted, setMounted] = useState(false);
+	const mounted = useMounted();
 	const pathname = usePathname();
-
-	useEffect(() => {
-		setMounted(true);
-	}, []);
 
 	return (
 		<div className="bowl-page prep-page">

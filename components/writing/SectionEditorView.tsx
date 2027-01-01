@@ -85,29 +85,34 @@ export default function SectionEditorView({
     onBlur: () => flushSave(),
   }, [sectionId]);
 
-  const fetchSection = useCallback(async () => {
-    const data = await client.getSection(sectionId);
-
-    if (!data) { router.push(`${basePath}/${projectId}`); return; }
-
-    setSection(data);
-    setTitleValue(data.title);
-    setNotes(data.notes ?? []);
-
-    let content = data.content;
-    const lsContent = localStorage.getItem(LS_KEY(sectionId));
-    if ((!content || (typeof content === 'object' && Object.keys(content as object).length === 0)) && lsContent) {
-      try { content = JSON.parse(lsContent); } catch { /* keep saved content */ }
-    }
-    setPendingContent((content && typeof content === 'object' && Object.keys(content as object).length > 0) ? content : null);
-  }, [client, sectionId, router, basePath, projectId]);
-
   useEffect(() => {
+    let cancelled = false;
     latestContent.current = null;
-    setPendingContent(null);
-    fetchSection();
-    return () => flushSave();
-  }, [sectionId, fetchSection, flushSave]);
+
+    client.getSection(sectionId).then((data) => {
+      // The reader may have moved to another section while this was loading.
+      if (cancelled) return;
+      if (!data) { router.push(`${basePath}/${projectId}`); return; }
+
+      setSection(data);
+      setTitleValue(data.title);
+      setNotes(data.notes ?? []);
+
+      let content = data.content;
+      const lsContent = localStorage.getItem(LS_KEY(sectionId));
+      if ((!content || (typeof content === 'object' && Object.keys(content as object).length === 0)) && lsContent) {
+        try { content = JSON.parse(lsContent); } catch { /* keep saved content */ }
+      }
+      setPendingContent((content && typeof content === 'object' && Object.keys(content as object).length > 0) ? content : null);
+    });
+
+    return () => {
+      cancelled = true;
+      flushSave();
+      // Drop the old section's content so it can't be applied to the next one.
+      setPendingContent(null);
+    };
+  }, [client, sectionId, router, basePath, projectId, flushSave]);
 
   // Tab close / reload: localStorage write is synchronous, the save call below
   // races the page unloading so it may or may not land — the localStorage
@@ -124,7 +129,7 @@ export default function SectionEditorView({
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [sectionId, client]);
 
-  // Applies whatever fetchSection last resolved. Depends on both editor and
+  // Applies whatever the fetch last resolved. Depends on both editor and
   // pendingContent so it fires correctly regardless of which one resolves
   // first — the editor becoming ready, or the content fetch completing.
   useEffect(() => {

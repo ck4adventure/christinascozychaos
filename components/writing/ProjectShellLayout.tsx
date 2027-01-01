@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useMounted } from '@/app/hooks/useMounted';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -69,11 +70,9 @@ export default function ProjectShellLayout({ children }: { children: React.React
   const pathname = usePathname();
   const { basePath } = useWritingClient();
   const { projectId, project, sections, labels, addSection, deleteSection, reorderSections } = useProjectShell();
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 5 } }));
-
-  useEffect(() => setMounted(true), []);
 
   const activeSectionId = pathname.split('/')[3]; // /writing/[projectId]/[sectionId]
 
