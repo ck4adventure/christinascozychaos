@@ -82,13 +82,6 @@ function loadAll() {
   return { projects, sections: read<ApiSection>(SECTIONS_KEY), notes: read<ApiNote>(NOTES_KEY) };
 }
 
-export function resetWritingDemo() {
-  localStorage.removeItem(PROJECTS_KEY);
-  localStorage.removeItem(SECTIONS_KEY);
-  localStorage.removeItem(NOTES_KEY);
-  seed();
-}
-
 export const demoWritingClient: WritingClient = {
   async listProjects() {
     const { projects, sections } = loadAll();
